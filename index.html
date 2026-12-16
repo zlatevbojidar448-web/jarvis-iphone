@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S.">
+<link rel="manifest" href="manifest.json">
+<title>J.A.R.V.I.S.</title>
+<style>
+:root{color-scheme:dark;--cyan:#69e5ff;--blue:#278dff;--muted:#91a9c2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#102744 0,#071321 42%,#03070e 100%);color:#eaf7ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:env(safe-area-inset-top) 20px calc(24px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 12px}.brand{letter-spacing:.22em;font-size:13px;color:var(--cyan);font-weight:700}.status{font-size:11px;color:#91a9c2;letter-spacing:.12em}
+.hero{display:flex;flex-direction:column;align-items:center;padding:30px 0 20px}.orb-wrap{width:218px;height:218px;display:grid;place-items:center;position:relative}
+.orb{width:150px;height:150px;border-radius:50%;border:1px solid #68dfff;box-shadow:0 0 18px #25baff66,inset 0 0 28px #25baff33,0 0 70px #087dff44;position:relative;background:radial-gradient(circle at 50% 50%,#1d9ccc33,#06152b 65%);display:grid;place-items:center;transition:.3s}
+.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;inset:-15px;border:1px solid #43bfff88;animation:spin 12s linear infinite}.orb:after{inset:-29px;border-color:#1d73bb66;border-style:dashed;animation-direction:reverse;animation-duration:20s}
+.orb-core{width:54px;height:54px;border-radius:50%;background:#a6f2ff;box-shadow:0 0 18px #7ceaff,0 0 55px #20aaff;opacity:.8}
+.orb.listening{animation:pulse 1.2s ease-in-out infinite}.orb.speaking{box-shadow:0 0 32px #25baffaa,inset 0 0 40px #25baff66}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.5)}}
+h1{font-size:24px;letter-spacing:.18em;font-weight:500;margin:24px 0 6px}.sub{color:var(--muted);font-size:13px}
+.controls{display:flex;gap:12px;justify-content:center;margin:20px 0 12px;flex-wrap:wrap}
+button{border:1px solid #3c8eb5;background:#0b2035;color:#eaf7ff;border-radius:14px;padding:13px 18px;font-size:14px;font-weight:600;cursor:pointer}
+button.primary{background:linear-gradient(135deg,#0d83bb,#1550a1);border-color:#5bdcff;box-shadow:0 0 22px #1689d944}
+button:disabled{opacity:.45}
+.panel{border:1px solid #25435e;background:#071524cc;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 10px 35px #0004}
+.panel h2{font-size:12px;letter-spacing:.15em;color:var(--cyan);font-weight:600;margin:0 0 12px}
+#reply{font-size:15px;line-height:1.55;min-height:44px;color:#e4f4ff;white-space:pre-wrap}
+#log{max-height:160px;overflow:auto;font-size:13px;color:#a8c0d5;line-height:1.5}
+.row{display:flex;gap:8px;margin-top:12px}.row input{min-width:0;flex:1;background:#030d19;border:1px solid #28465e;border-radius:12px;padding:12px;color:white;font-size:15px}
+.small{font-size:11px;color:#7892aa;line-height:1.5;margin-top:12px}
+.settings{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.settings select{background:#071524;color:white;border:1px solid #28465e;border-radius:10px;padding:10px}
+footer{margin-top:auto;text-align:center;padding:22px 0 4px;color:#66829c;font-size:10px;letter-spacing:.1em}
+</style>
+</head>
+<body><main>
+<header><div class="brand">STARK INDUSTRIES // PERSONAL AI</div><div class="status" id="status">STANDBY</div></header>
+<section class="hero">
+ <div class="orb-wrap"><div class="orb" id="orb"><div class="orb-core"></div></div></div>
+ <h1>J.A.R.V.I.S.</h1><div class="sub" id="subtitle">Система в готовност, сър.</div>
+ <div class="controls"><button class="primary" id="listen">🎙 Говори с JARVIS</button><button id="stop">■ Стоп</button></div>
+</section>
+<section class="panel"><h2>ОТГОВОР</h2><div id="reply">Добър вечер. J.A.R.V.I.S. е онлайн. Натисни бутона и ми дай команда.</div>
+<div class="row"><input id="command" placeholder="Напиши команда..." autocomplete="off"><button id="send">Изпрати</button></div></section>
+<section class="panel"><h2>СИСТЕМЕН ДНЕВНИК</h2><div id="log">[SYSTEM] Интерфейсът е стартиран.</div></section>
+<section class="panel"><h2>НАСТРОЙКИ</h2><div class="settings"><label for="lang">Език:</label><select id="lang"><option value="bg-BG">Български</option><option value="en-US">English</option></select><label><input type="checkbox" id="voice" checked> Гласов отговор</label></div><div class="small">Паметта и настройките се пазят локално в браузъра на това устройство. Гласовото разпознаване зависи от поддръжката на Safari и разрешенията за микрофон.</div></section>
+<footer>J.A.R.V.I.S. // PERSONAL PROTOTYPE // LOCAL-FIRST</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const orb=$('orb'), reply=$('reply'), log=$('log'), status=$('status');
+let recognition=null, listening=false;
+const memory=JSON.parse(localStorage.getItem('jarvis_memory')||'{}');
+function addLog(s){log.textContent+=`\n${new Date().toLocaleTimeString()}  ${s}`;log.scrollTop=log.scrollHeight;}
+function say(text){reply.textContent=text;addLog('JARVIS: '+text);if($('voice').checked&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$('lang').value;u.rate=.96;u.onstart=()=>orb.classList.add('speaking');u.onend=()=>orb.classList.remove('speaking');speechSynthesis.speak(u);}}
+function saveMemory(k,v){memory[k]=v;localStorage.setItem('jarvis_memory',JSON.stringify(memory));}
+function answer(raw){
+ const q=raw.trim(), s=q.toLowerCase(), en=$('lang').value==='en-US';
+ if(!q)return;
+ addLog('YOU: '+q);
+ if(/^(запомни|remember)\s/i.test(q)){let v=q.replace(/^(запомни|remember)\s*/i,'');saveMemory('note'+Date.now(),v);say(en?'Memory saved on this device.':'Записах го в локалната памет на това устройство.');return;}
+ if(/(какво помниш|памет|what do you remember)/i.test(s)){const vals=Object.values(memory);say(vals.length?(en?'Here is what I have saved: ':'Запазеното в паметта ми е: ')+vals.join('; '):(en?'My local memory is empty.':'Локалната ми памет е празна.'));return;}
+ if(/(изтрий паметта|забрави всичко|clear memory)/i.test(s)){localStorage.removeItem('jarvis_memory');Object.keys(memory).forEach(k=>delete memory[k]);say(en?'Local memory cleared.':'Локалната памет е изчистена.');return;}
+ if(/(колко е часът|часът|time)/i.test(s)){say((en?'The time is ':'Часът е ')+new Date().toLocaleTimeString(en?'en-US':'bg-BG',{hour:'2-digit',minute:'2-digit'}));return;}
+ if(/(коя дата|датата|date)/i.test(s)){say((en?'Today is ':'Днес е ')+new Date().toLocaleDateString(en?'en-US':'bg-BG'));return;}
+ if(/(здравей|здрасти|hello|hi\b)/i.test(s)){say(en?'Hello. J.A.R.V.I.S. is at your service.':'Здравей. J.A.R.V.I.S. е на твое разположение.');return;}
+ if(/(помощ|команди|help)/i.test(s)){say(en?'Try: time, date, remember [text], what do you remember, clear memory.':'Опитай: „колко е часът“, „коя дата е“, „запомни [текст“, „какво помниш“, „изтрий паметта“.');return;}
+ say(en?'I can handle local commands and memory so far. A connected AI model is not configured yet.':'Засега мога да изпълнявам локални команди и да пазя бележки. Все още не е свързан AI модел за свободен разговор.');
+}
+function startListen(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){say('Този браузър не поддържа гласово разпознаване. Използвай полето за текст или опитай Safari.');return;}
+ if(recognition){try{recognition.stop()}catch(e){}}
+ recognition=new SR();recognition.lang=$('lang').value;recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>{listening=true;status.textContent='LISTENING';$('subtitle').textContent='Слушам те…';orb.classList.add('listening');};
+ recognition.onresult=e=>{const t=e.results[0][0].transcript;$('command').value=t;answer(t);};
+ recognition.onerror=e=>{addLog('VOICE ERROR: '+e.error);status.textContent='STANDBY';};
+ recognition.onend=()=>{listening=false;status.textContent='STANDBY';$('subtitle').textContent='Система в готовност.';orb.classList.remove('listening');};
+ try{recognition.start()}catch(e){say('Не успях да стартирам микрофона. Провери разрешенията на Safari.');}
+}
+$('listen').onclick=startListen;
+$('stop').onclick=()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();orb.classList.remove('listening','speaking');status.textContent='STANDBY';};
+$('send').onclick=()=>{answer($('command').value);$('command').value='';};
+$('command').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
+$('lang').onchange=()=>{saveMemory('language',$('lang').value);};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
