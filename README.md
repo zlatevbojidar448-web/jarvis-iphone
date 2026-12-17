@@ -1,27 +1,24 @@
-# J.A.R.V.I.S. — iPhone starter
+# J.A.R.V.I.S. Ultimate — iPhone
 
-This is a zero-cost, local-first web app prototype.
+Това е готова PWA версия за Safari/iPhone. Не е native App Store приложение.
 
-## Included
-- Dark holographic-style interface
-- Browser speech input (if supported by the browser)
-- Spoken responses via device text-to-speech
-- Local notes/memory stored in browser localStorage
-- Basic commands: time, date, remember, recall, clear memory
-- PWA manifest and service worker
+## Какво включва
+- Тъмен червено-черен интерфейс с анимирано ядро.
+- Български и английски интерфейс.
+- Гласово въвеждане, ако браузърът поддържа Web Speech API и е разрешен микрофонът.
+- Гласово прочитане на отговорите чрез системния синтезатор.
+- Локална памет и бележки чрез localStorage.
+- Команди за час, дата, памет, YouTube, Google и помощ.
+- PWA manifest и service worker за добавяне към началния екран и кеширане.
 
-## Important limitations
-This is not yet a full conversational AI. It does not connect to OpenJarvis or an AI model, and it does not access phone functions beyond browser permissions. No API key or paid service is included.
+## Инсталиране на iPhone
+Този ZIP съдържа файловете на сайта. За да се отвори като приложение, файловете трябва да бъдат хостнати на HTTPS адрес (например GitHub Pages), после:
+1. Отвори HTTPS адреса в Safari.
+2. Натисни Share.
+3. Избери Add to Home Screen.
+4. Потвърди Add.
 
-## Put it online for free using GitHub Pages
-1. Create a GitHub account or sign in.
-2. Create a new public repository named `jarvis-iphone`.
-3. Upload `index.html`, `manifest.json`, and `sw.js` from this folder.
-4. In repository Settings -> Pages, choose Deploy from a branch, select `main` and `/ (root)`, then Save.
-5. Open the published HTTPS address in Safari on iPhone.
-6. Safari Share -> Add to Home Screen.
+## Важно — честно уточнение
+Тази версия е локален асистент с команди, гласов интерфейс и памет. Тя НЕ включва самостоятелен голям AI модел и не може да води неограничен интелигентен разговор без външен AI доставчик. Няма скрит платен абонамент или API ключ. Гласовото разпознаване може да зависи от iOS/Safari, език и интернет връзка.
 
-Use HTTPS for microphone permissions. iOS speech recognition support can vary; if the microphone button does not work, use the text field.
-
-## Privacy
-Notes are stored in the browser on this device. Clearing Safari website data may remove them. Do not store passwords or sensitive information.
+Не публикувай API ключове в клиентския код. За истински AI чат следващата стъпка е безопасно свързване към модел чрез backend или доверена услуга.

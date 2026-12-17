@@ -1,9 +1,19 @@
 {
-  "name": "J.A.R.V.I.S. Personal Assistant",
-  "short_name": "JARVIS",
+  "name": "J.A.R.V.I.S. Ultimate",
+  "short_name": "J.A.R.V.I.S.",
+  "description": "Personal voice assistant",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#050b16",
-  "theme_color": "#050b16",
-  "icons": []
+  "background_color": "#08090e",
+  "theme_color": "#090a0f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

@@ -1,89 +1,160 @@
 <!doctype html>
 <html lang="bg">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050b16">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S.">
-<link rel="manifest" href="manifest.json">
-<title>J.A.R.V.I.S.</title>
-<style>
-:root{color-scheme:dark;--cyan:#69e5ff;--blue:#278dff;--muted:#91a9c2}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 35%,#102744 0,#071321 42%,#03070e 100%);color:#eaf7ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-main{max-width:680px;margin:auto;padding:env(safe-area-inset-top) 20px calc(24px + env(safe-area-inset-bottom));min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 12px}.brand{letter-spacing:.22em;font-size:13px;color:var(--cyan);font-weight:700}.status{font-size:11px;color:#91a9c2;letter-spacing:.12em}
-.hero{display:flex;flex-direction:column;align-items:center;padding:30px 0 20px}.orb-wrap{width:218px;height:218px;display:grid;place-items:center;position:relative}
-.orb{width:150px;height:150px;border-radius:50%;border:1px solid #68dfff;box-shadow:0 0 18px #25baff66,inset 0 0 28px #25baff33,0 0 70px #087dff44;position:relative;background:radial-gradient(circle at 50% 50%,#1d9ccc33,#06152b 65%);display:grid;place-items:center;transition:.3s}
-.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;inset:-15px;border:1px solid #43bfff88;animation:spin 12s linear infinite}.orb:after{inset:-29px;border-color:#1d73bb66;border-style:dashed;animation-direction:reverse;animation-duration:20s}
-.orb-core{width:54px;height:54px;border-radius:50%;background:#a6f2ff;box-shadow:0 0 18px #7ceaff,0 0 55px #20aaff;opacity:.8}
-.orb.listening{animation:pulse 1.2s ease-in-out infinite}.orb.speaking{box-shadow:0 0 32px #25baffaa,inset 0 0 40px #25baff66}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.06);filter:brightness(1.5)}}
-h1{font-size:24px;letter-spacing:.18em;font-weight:500;margin:24px 0 6px}.sub{color:var(--muted);font-size:13px}
-.controls{display:flex;gap:12px;justify-content:center;margin:20px 0 12px;flex-wrap:wrap}
-button{border:1px solid #3c8eb5;background:#0b2035;color:#eaf7ff;border-radius:14px;padding:13px 18px;font-size:14px;font-weight:600;cursor:pointer}
-button.primary{background:linear-gradient(135deg,#0d83bb,#1550a1);border-color:#5bdcff;box-shadow:0 0 22px #1689d944}
-button:disabled{opacity:.45}
-.panel{border:1px solid #25435e;background:#071524cc;border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 10px 35px #0004}
-.panel h2{font-size:12px;letter-spacing:.15em;color:var(--cyan);font-weight:600;margin:0 0 12px}
-#reply{font-size:15px;line-height:1.55;min-height:44px;color:#e4f4ff;white-space:pre-wrap}
-#log{max-height:160px;overflow:auto;font-size:13px;color:#a8c0d5;line-height:1.5}
-.row{display:flex;gap:8px;margin-top:12px}.row input{min-width:0;flex:1;background:#030d19;border:1px solid #28465e;border-radius:12px;padding:12px;color:white;font-size:15px}
-.small{font-size:11px;color:#7892aa;line-height:1.5;margin-top:12px}
-.settings{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.settings select{background:#071524;color:white;border:1px solid #28465e;border-radius:10px;padding:10px}
-footer{margin-top:auto;text-align:center;padding:22px 0 4px;color:#66829c;font-size:10px;letter-spacing:.1em}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0f">
+  <meta name="description" content="J.A.R.V.I.S. — personal voice assistant">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>J.A.R.V.I.S.</title>
+  <style>
+    :root{--bg:#08090e;--panel:#11131c;--panel2:#171a25;--line:#2a2d3b;--red:#e43b4f;--red2:#ff6574;--text:#f4f4f7;--muted:#9a9dac;--green:#57d69a;--shadow:0 18px 55px #0009}
+    *{box-sizing:border-box} html{background:var(--bg)} body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3b101b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(18px + env(safe-area-inset-bottom))}
+    button,input,textarea{font:inherit} button{cursor:pointer;color:inherit}
+    .app{max-width:760px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;padding:15px 2px 8px}.brand{font-weight:800;letter-spacing:.19em;font-size:13px}.brand span{color:var(--red2)}.status{font-size:11px;color:var(--green);letter-spacing:.12em}.lang{background:#171923;border:1px solid var(--line);border-radius:20px;padding:7px 11px;color:#ddd;font-size:12px}
+    .hero{text-align:center;padding:15px 0 18px}.eyebrow{font-size:10px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}.orb-wrap{height:205px;display:grid;place-items:center;position:relative}.orb{width:148px;height:148px;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 50%,#ff7b83 0,#e43b4f 13%,#791a2c 34%,#190e19 61%,#08090e 70%);box-shadow:0 0 24px #e43b4f66,0 0 75px #e43b4f30,inset 0 0 24px #ff9aa455;animation:pulse 4s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-13px;border:1px solid #e43b4f88;border-radius:50%;transform:rotateX(67deg);box-shadow:0 0 20px #e43b4f33}.orb:after{inset:-24px;transform:rotateX(67deg) rotate(65deg);border-color:#ff657455}.orb.listening{animation:listen .75s ease-in-out infinite;box-shadow:0 0 35px #ff5368,0 0 100px #e43b4f66}
+    @keyframes pulse{50%{transform:scale(1.035);filter:brightness(1.18)}}@keyframes listen{50%{transform:scale(1.09);filter:brightness(1.5)}}
+    .state{font-size:12px;color:#c4c5cf;letter-spacing:.16em;margin-top:3px}.clock{font-variant-numeric:tabular-nums;font-size:27px;font-weight:300;letter-spacing:.08em;margin-top:8px}.date{font-size:11px;color:var(--muted);margin-top:1px}
+    .panel{background:linear-gradient(145deg,#151722ee,#0f1119ee);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.chat-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line)}.chat-head strong{font-size:12px;letter-spacing:.13em}.tiny{color:var(--muted);font-size:11px}
+    .messages{height:min(34vh,300px);min-height:175px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}.msg{max-width:88%;padding:11px 13px;border-radius:14px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.jarvis{align-self:flex-start;background:#1a1d29;border:1px solid #303444;border-bottom-left-radius:4px}.msg.user{align-self:flex-end;background:#4b1824;border:1px solid #8e2d40;border-bottom-right-radius:4px}.msg small{display:block;color:#a8aab8;font-size:10px;margin-bottom:4px;letter-spacing:.08em}
+    .composer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.composer input{min-width:0;flex:1;background:#090b12;border:1px solid #303342;border-radius:12px;padding:12px;color:white;outline:none}.composer input:focus{border-color:var(--red)}.iconbtn,.send{border:1px solid #3a3d4c;background:#1a1d28;border-radius:12px;min-width:43px;min-height:43px}.send{background:linear-gradient(135deg,#a9253b,#e54458);border:0;padding:0 17px;font-weight:700}
+    .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.action{background:#12151f;border:1px solid var(--line);border-radius:13px;padding:11px 5px;text-align:center;font-size:11px;color:#d9dae2}.action b{display:block;font-size:18px;margin-bottom:3px;font-weight:500}.section{margin-top:14px}.section-title{font-size:11px;letter-spacing:.16em;color:var(--muted);margin:0 0 8px 3px}.memory{padding:13px}.memory-row{display:flex;gap:8px}.memory input{flex:1;min-width:0;background:#090b12;border:1px solid #303342;border-radius:10px;padding:10px;color:white}.memory button{border:0;border-radius:10px;background:#812336;padding:0 13px}.notes{display:flex;flex-direction:column;gap:7px;margin-top:10px}.note{display:flex;justify-content:space-between;gap:10px;background:#191c27;border-radius:10px;padding:9px 10px;font-size:12px;color:#ddd}.note button{background:none;border:0;color:#ff7785;font-size:16px}.footer{text-align:center;color:#666b7b;font-size:10px;padding:18px 4px 4px}
+    .modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.dialog{width:min(100%,520px);background:#151722;border:1px solid #3a3d4d;border-radius:18px;padding:18px;box-shadow:var(--shadow)}.dialog h2{font-size:16px;margin:0 0 8px}.dialog p{font-size:12px;color:#b9bbc7}.dialog textarea{width:100%;height:100px;background:#090b12;border:1px solid #343747;border-radius:10px;color:white;padding:10px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}.dialog-actions button{padding:9px 13px;border-radius:10px;border:1px solid var(--line);background:#222532}.dialog-actions .primary{background:#9e293d;border:0}
+    @media(min-width:650px){.hero{padding-top:25px}.messages{height:330px}.orb-wrap{height:225px}}
+  </style>
 </head>
-<body><main>
-<header><div class="brand">STARK INDUSTRIES // PERSONAL AI</div><div class="status" id="status">STANDBY</div></header>
-<section class="hero">
- <div class="orb-wrap"><div class="orb" id="orb"><div class="orb-core"></div></div></div>
- <h1>J.A.R.V.I.S.</h1><div class="sub" id="subtitle">Система в готовност, сър.</div>
- <div class="controls"><button class="primary" id="listen">🎙 Говори с JARVIS</button><button id="stop">■ Стоп</button></div>
-</section>
-<section class="panel"><h2>ОТГОВОР</h2><div id="reply">Добър вечер. J.A.R.V.I.S. е онлайн. Натисни бутона и ми дай команда.</div>
-<div class="row"><input id="command" placeholder="Напиши команда..." autocomplete="off"><button id="send">Изпрати</button></div></section>
-<section class="panel"><h2>СИСТЕМЕН ДНЕВНИК</h2><div id="log">[SYSTEM] Интерфейсът е стартиран.</div></section>
-<section class="panel"><h2>НАСТРОЙКИ</h2><div class="settings"><label for="lang">Език:</label><select id="lang"><option value="bg-BG">Български</option><option value="en-US">English</option></select><label><input type="checkbox" id="voice" checked> Гласов отговор</label></div><div class="small">Паметта и настройките се пазят локално в браузъра на това устройство. Гласовото разпознаване зависи от поддръжката на Safari и разрешенията за микрофон.</div></section>
-<footer>J.A.R.V.I.S. // PERSONAL PROTOTYPE // LOCAL-FIRST</footer>
-</main>
+<body>
+<div class="app">
+  <header class="top">
+    <div><div class="brand">J.A.R.V.I.S.<span> / CORE</span></div><div class="tiny" id="subbrand">ЛИЧЕН ДИГИТАЛЕН АСИСТЕНТ</div></div>
+    <div style="display:flex;align-items:center;gap:9px"><div class="status" id="online">● ONLINE</div><button class="lang" id="langBtn">BG / EN</button></div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow" id="eyebrow">СИСТЕМАТА Е ГОТОВА</div>
+    <div class="orb-wrap"><div class="orb" id="orb"></div></div>
+    <div class="state" id="state">STANDBY</div>
+    <div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div>
+  </section>
+  <section class="panel">
+    <div class="chat-head"><strong id="chatTitle">КАНАЛ ЗА КОМУНИКАЦИЯ</strong><span class="tiny" id="chatHint">LOCAL CORE • V1.0</span></div>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <form class="composer" id="chatForm">
+      <button class="iconbtn" type="button" id="micBtn" aria-label="Voice input">🎙</button>
+      <input id="chatInput" autocomplete="off" placeholder="Напиши команда или съобщение…">
+      <button class="send" type="submit" id="sendBtn">SEND</button>
+    </form>
+  </section>
+  <div class="actions">
+    <button class="action" id="voiceAction"><b>🎙</b><span id="voiceLabel">Говори</span></button>
+    <button class="action" id="timeAction"><b>◷</b><span id="timeLabel">Час</span></button>
+    <button class="action" id="helpAction"><b>⌘</b><span id="helpLabel">Команди</span></button>
+    <button class="action" id="settingsAction"><b>⚙</b><span id="settingsLabel">Настройки</span></button>
+  </div>
+  <section class="section">
+    <div class="section-title" id="memoryTitle">ЛИЧНА ПАМЕТ</div>
+    <div class="panel memory">
+      <div class="memory-row"><input id="memoryInput" placeholder="Например: Любимата ми кола е Mercedes…"><button id="saveMemory">ЗАПАЗИ</button></div>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+  <div class="footer">J.A.R.V.I.S. PERSONAL CORE • Работи локално на устройството ти</div>
+</div>
+<div class="modal" id="settingsModal">
+  <div class="dialog">
+    <h2 id="settingsTitle">Настройки на J.A.R.V.I.S.</h2>
+    <p id="settingsDesc">Избери как да се държи асистентът. Гласовите функции зависят от поддръжката на Safari.</p>
+    <label class="tiny" id="voicePrefLabel">Гласов отговор</label>
+    <div style="display:flex;gap:8px;margin:8px 0 14px"><button id="speechToggle" class="lang">🔊 Включен</button><button id="clearChat" class="lang">Изчисти чата</button></div>
+    <label class="tiny" id="personaLabel">Характер / инструкции</label>
+    <textarea id="persona" placeholder="Спокоен, умен и леко саркастичен асистент."></textarea>
+    <div class="dialog-actions"><button id="closeSettings">Затвори</button><button class="primary" id="saveSettings">Запази</button></div>
+  </div>
+</div>
 <script>
-const $=id=>document.getElementById(id);
-const orb=$('orb'), reply=$('reply'), log=$('log'), status=$('status');
-let recognition=null, listening=false;
-const memory=JSON.parse(localStorage.getItem('jarvis_memory')||'{}');
-function addLog(s){log.textContent+=`\n${new Date().toLocaleTimeString()}  ${s}`;log.scrollTop=log.scrollHeight;}
-function say(text){reply.textContent=text;addLog('JARVIS: '+text);if($('voice').checked&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=$('lang').value;u.rate=.96;u.onstart=()=>orb.classList.add('speaking');u.onend=()=>orb.classList.remove('speaking');speechSynthesis.speak(u);}}
-function saveMemory(k,v){memory[k]=v;localStorage.setItem('jarvis_memory',JSON.stringify(memory));}
-function answer(raw){
- const q=raw.trim(), s=q.toLowerCase(), en=$('lang').value==='en-US';
- if(!q)return;
- addLog('YOU: '+q);
- if(/^(запомни|remember)\s/i.test(q)){let v=q.replace(/^(запомни|remember)\s*/i,'');saveMemory('note'+Date.now(),v);say(en?'Memory saved on this device.':'Записах го в локалната памет на това устройство.');return;}
- if(/(какво помниш|памет|what do you remember)/i.test(s)){const vals=Object.values(memory);say(vals.length?(en?'Here is what I have saved: ':'Запазеното в паметта ми е: ')+vals.join('; '):(en?'My local memory is empty.':'Локалната ми памет е празна.'));return;}
- if(/(изтрий паметта|забрави всичко|clear memory)/i.test(s)){localStorage.removeItem('jarvis_memory');Object.keys(memory).forEach(k=>delete memory[k]);say(en?'Local memory cleared.':'Локалната памет е изчистена.');return;}
- if(/(колко е часът|часът|time)/i.test(s)){say((en?'The time is ':'Часът е ')+new Date().toLocaleTimeString(en?'en-US':'bg-BG',{hour:'2-digit',minute:'2-digit'}));return;}
- if(/(коя дата|датата|date)/i.test(s)){say((en?'Today is ':'Днес е ')+new Date().toLocaleDateString(en?'en-US':'bg-BG'));return;}
- if(/(здравей|здрасти|hello|hi\b)/i.test(s)){say(en?'Hello. J.A.R.V.I.S. is at your service.':'Здравей. J.A.R.V.I.S. е на твое разположение.');return;}
- if(/(помощ|команди|help)/i.test(s)){say(en?'Try: time, date, remember [text], what do you remember, clear memory.':'Опитай: „колко е часът“, „коя дата е“, „запомни [текст“, „какво помниш“, „изтрий паметта“.');return;}
- say(en?'I can handle local commands and memory so far. A connected AI model is not configured yet.':'Засега мога да изпълнявам локални команди и да пазя бележки. Все още не е свързан AI модел за свободен разговор.');
-}
-function startListen(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){say('Този браузър не поддържа гласово разпознаване. Използвай полето за текст или опитай Safari.');return;}
- if(recognition){try{recognition.stop()}catch(e){}}
- recognition=new SR();recognition.lang=$('lang').value;recognition.interimResults=false;recognition.maxAlternatives=1;
- recognition.onstart=()=>{listening=true;status.textContent='LISTENING';$('subtitle').textContent='Слушам те…';orb.classList.add('listening');};
- recognition.onresult=e=>{const t=e.results[0][0].transcript;$('command').value=t;answer(t);};
- recognition.onerror=e=>{addLog('VOICE ERROR: '+e.error);status.textContent='STANDBY';};
- recognition.onend=()=>{listening=false;status.textContent='STANDBY';$('subtitle').textContent='Система в готовност.';orb.classList.remove('listening');};
- try{recognition.start()}catch(e){say('Не успях да стартирам микрофона. Провери разрешенията на Safari.');}
-}
-$('listen').onclick=startListen;
-$('stop').onclick=()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)speechSynthesis.cancel();orb.classList.remove('listening','speaking');status.textContent='STANDBY';};
-$('send').onclick=()=>{answer($('command').value);$('command').value='';};
-$('command').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
-$('lang').onchange=()=>{saveMemory('language',$('lang').value);};
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+(() => {
+  const $ = id => document.getElementById(id);
+  const STORE = 'jarvis_ultimate_v1';
+  const defaults = {lang:'bg', speech:true, notes:[], persona:'Бъди спокоен, интелигентен, уверен и кратък. Използвай умерен сарказъм. Говори на езика, на който се обръщам.'};
+  let data;
+  try { data = {...defaults, ...JSON.parse(localStorage.getItem(STORE) || '{}')}; } catch { data = {...defaults}; }
+  let recognition = null, listening = false;
+  const translations = {
+    bg:{sub:'ЛИЧЕН ДИГИТАЛЕН АСИСТЕНТ',eyebrow:'СИСТЕМАТА Е ГОТОВА',state:'В ГОТОВНОСТ',chat:'КАНАЛ ЗА КОМУНИКАЦИЯ',placeholder:'Напиши команда или съобщение…',send:'ИЗПРАТИ',voice:'Говори',time:'Час',help:'Команди',settings:'Настройки',memory:'ЛИЧНА ПАМЕТ',save:'ЗАПАЗИ',memoryPlaceholder:'Например: Любимата ми кола е Mercedes…',settingsTitle:'Настройки на J.A.R.V.I.S.',settingsDesc:'Избери как да се държи асистентът. Гласовите функции зависят от поддръжката на Safari.',voicePref:'Гласов отговор',on:'🔊 Включен',off:'🔇 Изключен',persona:'Характер / инструкции',close:'Затвори',saved:'Запазено в паметта.',empty:'Паметта е празна.',welcome:'Добър вечер. J.A.R.V.I.S. е активен. С какво мога да помогна?',helpText:'Мога да изпълнявам локални команди:\n• „колко е часът“ / „дата“\n• „запомни …“ / „какво помниш“\n• „отвори YouTube“ / „отвори Google“\n• „изчисти паметта“\n\nЗа свободен разговор без ограничения е необходим външен AI модел и интернет връзка.',notUnderstood:'Разбрах те. В момента работя в локален режим — мога да изпълнявам команди и да използвам запазената памет, но нямам свързан голям езиков модел. Не искам да се преструвам, че имам.',listening:'СЛУШАМ…',standby:'В ГОТОВНОСТ',cleared:'Чатът е изчистен.',confirm:'Сигурен ли си, че искаш да изтриеш цялата локална памет?',noVoice:'Този браузър не поддържа гласово разпознаване. Опитай Safari с разрешен микрофон.'},
+    en:{sub:'PERSONAL DIGITAL ASSISTANT',eyebrow:'SYSTEM READY',state:'STANDBY',chat:'COMMUNICATION CHANNEL',placeholder:'Type a command or message…',send:'SEND',voice:'Speak',time:'Time',help:'Commands',settings:'Settings',memory:'PERSONAL MEMORY',save:'SAVE',memoryPlaceholder:'For example: My favorite car is Mercedes…',settingsTitle:'J.A.R.V.I.S. Settings',settingsDesc:'Customize your assistant. Voice features depend on Safari support.',voicePref:'Voice responses',on:'🔊 Enabled',off:'🔇 Disabled',persona:'Personality / instructions',close:'Close',saved:'Saved to memory.',empty:'Memory is empty.',welcome:'Good evening. J.A.R.V.I.S. is online. How may I assist?',helpText:'Available local commands:\n• “what time is it” / “date”\n• “remember …” / “what do you remember”\n• “open YouTube” / “open Google”\n• “clear memory”\n\nFree-form intelligent conversation requires an external AI model and an internet connection.',notUnderstood:'I understand. I am currently running in local mode — I can execute commands and use saved memory, but I do not have a large language model connected. I will not pretend otherwise.',listening:'LISTENING…',standby:'STANDBY',cleared:'Chat cleared.',confirm:'Are you sure you want to delete all local memory?',noVoice:'This browser does not support speech recognition. Try Safari with microphone permission.'}
+  };
+  const t = key => translations[data.lang][key] || key;
+  function save(){ localStorage.setItem(STORE, JSON.stringify(data)); }
+  function addMessage(text, who='jarvis'){
+    const el=document.createElement('div'); el.className='msg '+who;
+    const label=document.createElement('small'); label.textContent=who==='jarvis'?'J.A.R.V.I.S.':'YOU';
+    const body=document.createElement('span'); body.textContent=text;
+    el.append(label,body); $('messages').append(el); $('messages').scrollTop=$('messages').scrollHeight;
+  }
+  function applyLanguage(){
+    const map={subbrand:'sub',eyebrow:'eyebrow',state:'state',chatTitle:'chat',chatInput:'placeholder',sendBtn:'send',voiceLabel:'voice',timeLabel:'time',helpLabel:'help',settingsLabel:'settings',memoryTitle:'memory',saveMemory:'save',memoryInput:'memoryPlaceholder',settingsTitle:'settingsTitle',settingsDesc:'settingsDesc',voicePrefLabel:'voicePref',personaLabel:'persona',closeSettings:'close'};
+    Object.entries(map).forEach(([id,key])=>{if(id==='chatInput'||id==='memoryInput')$(id).placeholder=t(key);else $(id).textContent=t(key)});
+    $('langBtn').textContent=data.lang==='bg'?'BG / EN':'EN / BG';
+    $('speechToggle').textContent=data.speech?t('on'):t('off');
+    $('state').textContent=t('standby'); renderNotes();
+  }
+  function renderNotes(){
+    $('notes').innerHTML='';
+    if(!data.notes.length){const p=document.createElement('div');p.className='tiny';p.textContent=t('empty');$('notes').append(p);return;}
+    data.notes.forEach((note,i)=>{const row=document.createElement('div');row.className='note';const span=document.createElement('span');span.textContent=note;const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Delete note');del.onclick=()=>{data.notes.splice(i,1);save();renderNotes()};row.append(span,del);$('notes').append(row)});
+  }
+  function speak(text){
+    if(!data.speech || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);u.lang=data.lang==='bg'?'bg-BG':'en-US';u.rate=.96;window.speechSynthesis.speak(u);
+  }
+  function reply(text,voice=true){addMessage(text);if(voice)speak(text)}
+  function remember(text){const clean=text.trim();if(!clean)return;data.notes.unshift(clean);data.notes=data.notes.slice(0,100);save();renderNotes();reply(t('saved'))}
+  function normalized(s){return s.toLocaleLowerCase(data.lang==='bg'?'bg-BG':'en-US').trim()}
+  function process(raw){
+    const s=normalized(raw); if(!s)return;
+    addMessage(raw,'user');
+    const bg=data.lang==='bg';
+    if(/^(help|помощ|команди|какво можеш)/i.test(s)){reply(t('helpText'));return}
+    if(/(колко е часът|какъв е часът|what time|current time|^час$)/.test(s)){reply((bg?'В момента е ':'It is ')+new Date().toLocaleTimeString(bg?'bg-BG':'en-US',{hour:'2-digit',minute:'2-digit'}));return}
+    if(/(^дата$|коя дата|кой ден|what date|what day|today's date)/.test(s)){reply(new Date().toLocaleDateString(bg?'bg-BG':'en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'}));return}
+    let m=s.match(/^(запомни|remember|запиши|note)\s+(.+)/i);
+    if(m){remember(m[2]);return}
+    if(/(какво помниш|какво си запомнил|what do you remember|recall memory)/.test(s)){reply(data.notes.length?(bg?'Помня следното:\n':'Here is what I remember:\n')+data.notes.map((n,i)=>`${i+1}. ${n}`).join('\n'):t('empty'));return}
+    if(/(изчисти памет|clear memory|изтрий памет)/.test(s)){if(confirm(t('confirm'))){data.notes=[];save();renderNotes();reply(bg?'Паметта е изчистена.':'Memory cleared.')}return}
+    if(/(отвори youtube|open youtube)/.test(s)){reply(bg?'Отварям YouTube.':'Opening YouTube.');window.open('https://www.youtube.com','_blank');return}
+    if(/(отвори google|open google)/.test(s)){reply(bg?'Отварям Google.':'Opening Google.');window.open('https://www.google.com','_blank');return}
+    if(/(здравей|здрасти|hello|hi\b|добър вечер|добро утро)/.test(s)){reply(bg?'Здравей. Системите са в норма. Какво планираме?':'Hello. Systems are nominal. What are we planning?');return}
+    if(/(кой си|who are you)/.test(s)){reply(bg?'Аз съм J.A.R.V.I.S. — твоят личен дигитален асистент. Засега работя локално на устройството.':'I am J.A.R.V.I.S., your personal digital assistant. For now, I run locally on this device.');return}
+    if(/(благодаря|мерси|thank you|thanks)/.test(s)){reply(bg?'Винаги на разположение.':'Always at your service.');return}
+    reply(t('notUnderstood'));
+  }
+  function startListening(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){reply(t('noVoice'),false);return}
+    if(listening){recognition.stop();return}
+    recognition=new SR();recognition.lang=data.lang==='bg'?'bg-BG':'en-US';recognition.interimResults=false;recognition.maxAlternatives=1;
+    recognition.onstart=()=>{listening=true;$('orb').classList.add('listening');$('state').textContent=t('listening')};
+    recognition.onend=()=>{listening=false;$('orb').classList.remove('listening');$('state').textContent=t('standby')};
+    recognition.onerror=()=>{listening=false;$('orb').classList.remove('listening');$('state').textContent=t('standby')};
+    recognition.onresult=e=>{const heard=e.results[0][0].transcript;$('chatInput').value=heard;process(heard);$('chatInput').value=''};
+    try{recognition.start()}catch(e){reply(t('noVoice'),false)}
+  }
+  $('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatInput').value.trim();if(v){process(v);$('chatInput').value=''}});
+  $('micBtn').onclick=startListening;$('voiceAction').onclick=startListening;
+  $('timeAction').onclick=()=>process(data.lang==='bg'?'колко е часът':'what time is it');
+  $('helpAction').onclick=()=>process('help');
+  $('settingsAction').onclick=()=>$('settingsModal').classList.add('open');
+  $('closeSettings').onclick=()=>$('settingsModal').classList.remove('open');
+  $('saveMemory').onclick=()=>{const v=$('memoryInput').value.trim();if(v){remember(v);$('memoryInput').value=''}};
+  $('langBtn').onclick=()=>{data.lang=data.lang==='bg'?'en':'bg';save();applyLanguage()};
+  $('speechToggle').onclick=()=>{data.speech=!data.speech;save();applyLanguage()};
+  $('clearChat').onclick=()=>{$('messages').innerHTML='';reply(t('cleared'),false)};
+  $('saveSettings').onclick=()=>{data.persona=$('persona').value;save();$('settingsModal').classList.remove('open');reply(data.lang==='bg'?'Настройките са запазени.':'Settings saved.')};
+  $('persona').value=data.persona;
+  function tick(){const now=new Date();$('clock').textContent=now.toLocaleTimeString(data.lang==='bg'?'bg-BG':'en-US',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('date').textContent=now.toLocaleDateString(data.lang==='bg'?'bg-BG':'en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+  tick();setInterval(tick,1000);applyLanguage();addMessage(t('welcome'));
+  if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+</body>
+</html>
